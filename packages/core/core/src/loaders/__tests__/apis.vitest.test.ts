@@ -6,7 +6,10 @@ import { normalizeName } from '../apis';
 
 // Shared with the type generators of @strapi/typescript-utils, which derive the same uids
 const fixture: { cases: Array<[string, string]> } = JSON.parse(
-  readFileSync(join(__dirname, '../../../../../../tests/fixtures/kebab-names.json'), 'utf8')
+  readFileSync(
+    join(__dirname, '../../../../../utils/typescript/src/__tests__/fixtures/kebab-names.json'),
+    'utf8'
+  )
 );
 
 describe('normalizeName', () => {
