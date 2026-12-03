@@ -1,6 +1,5 @@
 // Document Service types on registered schemas. Its own program: the entries narrow every lookup.
 // Known gaps are `@ts-expect-error` cases with a comment: fixing one makes its directive unused.
-// eslint-disable-next-line import/no-extraneous-dependencies
 import {
   factories,
   type Core,

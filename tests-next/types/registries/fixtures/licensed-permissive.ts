@@ -8,7 +8,9 @@ type Equal<T, U> =
 // A declared license scope without strict types: lookups and license feature reads keep develop's
 // types.
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Strapi {
+    // eslint-disable-next-line @typescript-eslint/no-namespace
     namespace Registries {
       interface Settings {
         licenses: 'declared';

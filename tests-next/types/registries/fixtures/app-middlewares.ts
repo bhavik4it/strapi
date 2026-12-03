@@ -1,5 +1,4 @@
 // Strict mode with a generated `middlewares.ts`, written by the consumer test from `app/src`.
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { factories, type Core } from '@strapi/strapi';
 
 declare const app: Core.Strapi;

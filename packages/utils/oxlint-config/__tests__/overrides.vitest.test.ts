@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 
+import { typeFixtures } from '../type-fixtures.ts';
+
 /**
  * Smoke test: each override must apply to monorepo paths when oxlint runs like
  * `yarn lint:oxlint` (repo root cwd, `--config` pointing at this package).
@@ -27,7 +29,7 @@ const oxlintBin = path.join(oxlintDir, 'bin/oxlint');
 // Always reported: proves `no-undef` runs on the probe file.
 const CONTROL = 'cs026UndefinedControl';
 
-type Diagnostic = { message: string };
+type Diagnostic = { message: string; code: string };
 
 let root: string;
 
@@ -52,10 +54,11 @@ afterAll(() => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-const lintProbe = (dir: string, globals: string[]) => {
+/** Lint `source` as `<dir>/probe.ts` like `yarn lint:oxlint`, with `args` added. */
+const lint = (dir: string, source: string, args: string[] = []) => {
   const probe = path.join(root, dir, 'probe.ts');
   fs.mkdirSync(path.dirname(probe), { recursive: true });
-  fs.writeFileSync(probe, `export const probe = () => [${[...globals, CONTROL].join(', ')}];\n`);
+  fs.writeFileSync(probe, source);
 
   let stdout: string;
   try {
@@ -65,8 +68,7 @@ const lintProbe = (dir: string, globals: string[]) => {
         oxlintBin,
         '--config',
         path.join(CONFIG_DIR, 'oxlint.config.ts'),
-        '-D',
-        'no-undef',
+        ...args,
         '--format',
         'json',
         probe,
@@ -74,13 +76,19 @@ const lintProbe = (dir: string, globals: string[]) => {
       { cwd: root, encoding: 'utf8' }
     );
   } catch (error) {
-    // oxlint exits 1 when it reports errors; the control guarantees one.
+    // oxlint exits 1 when it reports errors.
     stdout = (error as { stdout: string }).stdout;
   }
 
   const { diagnostics } = JSON.parse(stdout) as { diagnostics: Diagnostic[] };
-  return diagnostics.map((diagnostic) => diagnostic.message);
+  return diagnostics;
 };
+
+const lintProbe = (dir: string, globals: string[]) =>
+  lint(dir, `export const probe = () => [${[...globals, CONTROL].join(', ')}];\n`, [
+    '-D',
+    'no-undef',
+  ]).map((diagnostic) => diagnostic.message);
 
 describe('oxlint overrides', () => {
   test('back applies Node env and strapi global to server code', () => {
@@ -92,6 +100,29 @@ describe('oxlint overrides', () => {
   test('front applies browser env to non-tsx admin code', () => {
     expect(lintProbe('packages/core/admin/admin/src', ['window', 'document'])).toEqual([
       `'${CONTROL}' is not defined.`,
+    ]);
+  });
+
+  test('typeFixtures allows what the registries fixtures write on purpose, there only', () => {
+    // What an application writes, compiled by the type checks and never run
+    const fixture = [
+      "declare module '@strapi/strapi' {",
+      '  export module Public {}',
+      '}',
+      'declare const value: { key: string };',
+      'value.key;',
+      'export {};',
+      'export type Probe = string;',
+      '',
+    ].join('\n');
+    const codes = (dir: string) => lint(dir, fixture).map((diagnostic) => diagnostic.code);
+
+    expect(typeFixtures.files).toEqual(['**/tests-next/types/registries/fixtures/**']);
+    expect(codes('tests-next/types/registries/fixtures')).toEqual([]);
+    expect(codes('tests-next/types/registries').sort()).toEqual([
+      'eslint(no-unused-expressions)',
+      'typescript(no-useless-empty-export)',
+      'typescript(prefer-namespace-keyword)',
     ]);
   });
 });

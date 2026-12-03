@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { factories, type Core } from '@strapi/strapi';
 
 // A core service with a custom method: the contract keeps the content-type methods.

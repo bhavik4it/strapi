@@ -233,6 +233,7 @@ strapi.db.lifecycles.subscribe({
 strapi.db.lifecycles.subscribe({
   afterCreate(event) {
     // @ts-expect-error entries of an unknown model are records of unknown values.
+    // eslint-disable-next-line @typescript-eslint/dot-notation -- the index access under test
     const title: string = event.result['title'];
     void title;
   },

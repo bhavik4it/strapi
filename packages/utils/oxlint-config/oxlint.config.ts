@@ -5,6 +5,7 @@ import { base } from './base.ts';
 import { front } from './front.ts';
 import { registries } from './registries.ts';
 import { tests } from './tests.ts';
+import { typeFixtures } from './type-fixtures.ts';
 
 /**
  * Strapi's shared Oxlint policy.
@@ -27,7 +28,7 @@ export default defineConfig({
   settings: {
     react: { version: '18' },
   },
-  overrides: [back, front, tests, registries],
+  overrides: [back, front, tests, registries, typeFixtures],
 });
 
-export { back, base, front, registries, tests };
+export { back, base, front, registries, tests, typeFixtures };

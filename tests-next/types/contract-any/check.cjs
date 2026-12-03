@@ -26,7 +26,7 @@
  * `strapi.server.router` (and the `listRoutes` and `use` members of the server API) is an
  * unresolved type that accepts any value. This check cannot see it.
  *
- * usage: node tests/types/contract-any/check.cjs [--update] [--print] [--list <file>]
+ * usage: node tests-next/types/contract-any/check.cjs [--update] [--print] [--list <file>]
  *   default   compare with the list, exit 1 on a difference
  *   --update  rewrite the list: keep the reasons of rows still found, add new rows without a reason
  *   --print   print the rows found and exit 0
@@ -39,7 +39,7 @@ const ts = require('typescript');
 
 const REPOSITORY = path.resolve(__dirname, '../../..');
 const LIST = path.join(__dirname, 'known-any.json');
-const UPDATE_COMMAND = 'yarn build && node tests/types/contract-any/check.cjs --update';
+const UPDATE_COMMAND = 'yarn build && node tests-next/types/contract-any/check.cjs --update';
 
 /** Levels walked below a registry member or entry. */
 const DEPTH = 6;
@@ -86,7 +86,7 @@ const SCOPES = {
   ],
   unknown: [],
 };
-/** The options of `tests/types/registries/consumer.test.cjs`, Bundler resolution. */
+/** The options of `tests-next/types/registries/consumer.test.cjs`, Bundler resolution. */
 const OPTIONS = {
   noEmit: true,
   strict: true,

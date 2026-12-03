@@ -3,7 +3,6 @@ import type {} from '@strapi/content-manager/strapi-server';
 import type { Core, Schema } from '@strapi/strapi';
 import type { Services } from '@strapi/i18n/strapi-server';
 // Check the emitted private helper declaration; this is not a public package entry point.
-// eslint-disable-next-line node/no-unpublished-import
 import type { getService } from '../../../../packages/plugins/i18n/dist/server/src/utils/index.js';
 
 // Application additions remain visible through both lookup paths.

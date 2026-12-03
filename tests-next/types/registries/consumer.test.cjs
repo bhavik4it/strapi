@@ -442,7 +442,6 @@ test('published middleware configs do not need third-party @types packages', () 
 // Generate `services.ts` and `controllers.ts` for `app/src/api` (or `api`), as an application
 // with strict types does, for the given registered UIDs.
 async function generateContracts(appDir, registered, api = fixture('app/src/api')) {
-  // eslint-disable-next-line import/no-extraneous-dependencies
   const { generators } = require('@strapi/typescript-utils');
   const strapi = {
     dirs: { app: { api } },
@@ -507,7 +506,6 @@ const licenseScopes = [
 // unknown scope. Generated in `appDir`.
 async function licenseScopeFiles(appDir, scope) {
   if (Object.hasOwn(scope, 'licensedFeatures') === false) return ['strapi-strict.d.ts'];
-  // eslint-disable-next-line import/no-extraneous-dependencies
   const { generators } = require('@strapi/typescript-utils');
   const typescript =
     scope.licensedFeatures === undefined ? {} : { licensedFeatures: scope.licensedFeatures };
@@ -763,7 +761,6 @@ for (const [resolution, resolutionOptions] of Object.entries(resolutions)) {
 
   test(`${resolution}: generated plugin contracts follow installation without activating strictness`, async () => {
     // This consumer test exercises the generator workspace's published entry.
-    // eslint-disable-next-line import/no-extraneous-dependencies
     const { generators } = require('@strapi/typescript-utils');
     const appDir = fs.mkdtempSync(path.join(__dirname, '.generated-'));
     const generatedFile = path.join(appDir, 'types/generated/plugins.d.ts');
@@ -844,7 +841,6 @@ for (const [resolution, resolutionOptions] of Object.entries(resolutions)) {
   });
 
   test(`${resolution}: generated application controllers resolve in strict mode`, async () => {
-    // eslint-disable-next-line import/no-extraneous-dependencies
     const { generators } = require('@strapi/typescript-utils');
     const appDir = fs.mkdtempSync(path.join(__dirname, '.generated-'));
     const generatedFile = path.join(appDir, 'types/generated/controllers.ts');
@@ -910,7 +906,6 @@ for (const [resolution, resolutionOptions] of Object.entries(resolutions)) {
   });
 
   test(`${resolution}: generated application policies resolve in strict mode`, async () => {
-    // eslint-disable-next-line import/no-extraneous-dependencies
     const { generators } = require('@strapi/typescript-utils');
     const appDir = fs.mkdtempSync(path.join(__dirname, '.generated-'));
     const generatedFile = path.join(appDir, 'types/generated/policies.ts');
@@ -949,7 +944,6 @@ for (const [resolution, resolutionOptions] of Object.entries(resolutions)) {
   });
 
   test(`${resolution}: generated application middlewares resolve in strict mode`, async () => {
-    // eslint-disable-next-line import/no-extraneous-dependencies
     const { generators } = require('@strapi/typescript-utils');
     const appDir = fs.mkdtempSync(path.join(__dirname, '.generated-'));
     const generatedFile = path.join(appDir, 'types/generated/middlewares.ts');
@@ -1370,7 +1364,6 @@ const moduleSetups = {
 
 for (const [setup, { type, ...resolutionOptions }] of Object.entries(moduleSetups)) {
   test(`${setup}: generated application modules resolve their sources in strict mode`, async () => {
-    // eslint-disable-next-line import/no-extraneous-dependencies
     const { generators } = require('@strapi/typescript-utils');
     const appDir = fs.mkdtempSync(path.join(__dirname, '.generated-'));
     const registered = (uids, value) => Object.fromEntries(uids.map((uid) => [uid, value]));

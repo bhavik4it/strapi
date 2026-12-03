@@ -209,6 +209,7 @@ declare const shapeChecks: [
   Expect<Equal<DraftCreate['title'], string | null | undefined>>,
   Expect<Equal<PublishedCreate['title'], string>>,
   Expect<Equal<PublishedCreate['kind'], 'news' | 'blog' | undefined>>,
+  // eslint-disable-next-line @typescript-eslint/ban-types -- the type the attribute resolves to
   Expect<Equal<PublishedCreate['views'], Number | null | undefined>>,
   // Morph relations are not writable through `data`.
   Expect<Equal<'target' extends keyof DraftCreate ? true : false, false>>,
